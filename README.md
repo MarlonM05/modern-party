@@ -1,5 +1,7 @@
 # Modern Party
 
+**Live:** https://party.marlongames.com
+
 Mobile-First Party-Spiele-Sammlung als PWA – ein Handy, 3–20 Spieler, kein Login, kein Server, 100 % offline.
 Reines HTML, CSS und Vanilla JS (ES-Module), kein Build-Step. Läuft direkt auf GitHub Pages und lässt sich in „Modern Games“ einbinden.
 
@@ -46,6 +48,15 @@ Dann `http://localhost:5173` öffnen. Auf `localhost` ist der Service Worker abs
 
 Zum Testen auf dem Handy im selben WLAN die IP des Rechners verwenden (z. B. `http://192.168.0.10:5173`). Neigungssensor und Installation funktionieren erst über HTTPS, also auf GitHub Pages.
 
+## Auf Cloudflare veröffentlichen (party.marlongames.com)
+
+Die App läuft als Cloudflare Worker mit statischen Dateien (`wrangler.jsonc`). Was nicht hochgeladen wird, steht in `.assetsignore`.
+
+```bash
+npx wrangler login   # einmalig
+npx wrangler deploy
+```
+
 ## Auf GitHub Pages veröffentlichen
 
 1. Repository anlegen und den Inhalt dieses Ordners pushen.
@@ -61,14 +72,14 @@ Alle Pfade sind relativ (`./`), die App funktioniert daher in jedem Unterordner 
 Als Link:
 
 ```html
-<a href="https://marlonm05.github.io/modern-party/">Modern Party spielen</a>
+<a href="https://party.marlongames.com/">Modern Party spielen</a>
 ```
 
 Als `<iframe>`:
 
 ```html
 <iframe
-  src="https://marlonm05.github.io/modern-party/?embed=true"
+  src="https://party.marlongames.com/?embed=true"
   title="Modern Party"
   style="width:100%;height:100dvh;border:0"
   allow="screen-wake-lock; autoplay; accelerometer; gyroscope"
@@ -94,4 +105,4 @@ Alle Texte stehen in `data/content.js`. Neue Einträge einfach an die passende L
 
 ## Updates ausrollen
 
-Der Service Worker cacht „Cache-First“. Nach jeder Änderung in `sw.js` die Konstante `VERSION` erhöhen und neue Dateien in `ASSETS` eintragen – sonst sehen installierte Apps die alte Version.
+Der Service Worker cacht „Cache-First“. Nach jeder Änderung in `sw.js` die Konstante `VERSION` erhöhen und neue Dateien in `ASSETS` eintragen – sonst sehen installierte Apps die alte Version. Danach `git push` (GitHub Pages) und `npx wrangler deploy` (party.marlongames.com).
