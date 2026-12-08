@@ -1,0 +1,10 @@
+{
+  "name": "modern-party",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "directory": "./",
+    "html_handling": "auto-trailing-slash"
+  },
+  "routes": [{ "pattern": "party.marlongames.com", "custom_domain": true }],
+  "workers_dev": false
+}
