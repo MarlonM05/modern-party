@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+  <meta name="description" content="Partyspiele für ein Handy: Impostor, Bombe, Chooser und mehr – ohne Login, offline spielbar.">
+  <meta name="theme-color" content="#0B0F1A">
+  <meta name="color-scheme" content="dark">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Modern Party">
+  <meta name="format-detection" content="telephone=no">
+  <title>Modern Party</title>
+  <link rel="manifest" href="./manifest.json">
+  <link rel="icon" href="./assets/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="./assets/icon-180.png">
+  <link rel="stylesheet" href="./css/style.css">
+  <link rel="stylesheet" href="./css/animations.css">
+  <script type="module" src="./js/app.js"></script>
+</head>
+<body>
+  <div class="app" id="app">
+    <section class="screen" id="screen-home">
+      <header class="topbar">
+        <div class="brand">
+          <img class="brand__logo" src="./assets/icon.svg" alt="" width="40" height="40">
+          <div>
+            <h1 class="brand__name" id="app-name">Modern Party</h1>
+            <p class="brand__tag" id="app-tagline">Partyspiele für ein Handy</p>
+          </div>
+        </div>
+        <button class="icon-btn icon-btn--count" id="btn-players-home" type="button" aria-label="Spieler verwalten">
+          <span data-icon="users"></span>
+          <span class="count-badge" id="home-players-count">0</span>
+        </button>
+        <button class="icon-btn" id="btn-settings" type="button" aria-label="Einstellungen">
+          <span data-icon="settings"></span>
+        </button>
+      </header>
+
+      <main class="scroll">
+        <a class="back-link" id="back-link" href="./" target="_top" rel="noopener">
+          <span data-icon="back" data-size="18"></span>
+          <span>Zurück zu Modern Games</span>
+        </a>
+        <div class="install" id="install-hint" hidden></div>
+        <section class="panel summary" id="player-summary"></section>
+        <h2 class="section-title">Spiele</h2>
+        <div class="game-grid" id="game-grid"></div>
+        <p class="home-foot">Kein Login · Kein Server · 100 % offline</p>
+      </main>
+    </section>
+
+    <section class="screen" id="screen-game" hidden>
+      <header class="topbar topbar--game">
+        <button class="icon-btn" id="btn-back" type="button" aria-label="Zurück zur Übersicht">
+          <span data-icon="back"></span>
+        </button>
+        <h1 class="topbar__title" id="game-title"></h1>
+        <button class="icon-btn" id="btn-players-game" type="button" aria-label="Spieler verwalten">
+          <span data-icon="users"></span>
+        </button>
+        <button class="icon-btn" id="btn-rules" type="button" aria-label="Regeln anzeigen">
+          <span data-icon="info"></span>
+        </button>
+      </header>
+      <main class="game-root" id="game-root"></main>
+    </section>
+  </div>
+
+  <div class="modal" id="modal-players" role="dialog" aria-modal="true" aria-labelledby="players-title" hidden>
+    <div class="modal__backdrop" data-close></div>
+    <div class="modal__sheet">
+      <header class="modal__head">
+        <h2 id="players-title">Spieler</h2>
+        <span class="badge" id="players-count">0/20</span>
+        <button class="icon-btn icon-btn--sm" type="button" data-close aria-label="Schließen"><span data-icon="close" data-size="18"></span></button>
+      </header>
+      <form class="player-form" id="player-form" autocomplete="off">
+        <input class="input" id="player-input" name="player" maxlength="18" placeholder="Name eingeben" enterkeyhint="done" autocapitalize="words" autocorrect="off" spellcheck="false" aria-label="Spielername">
+        <button class="btn btn--primary btn--square" type="submit" aria-label="Spieler hinzufügen"><span data-icon="plus"></span></button>
+      </form>
+      <p class="form-error" id="player-error" role="alert"></p>
+      <ul class="player-list" id="player-list"></ul>
+      <footer class="modal__foot">
+        <button class="btn btn--ghost btn--sm" id="players-clear" type="button">Alle entfernen</button>
+        <button class="btn btn--primary" type="button" data-close>Fertig</button>
+      </footer>
+    </div>
+  </div>
+
+  <div class="modal" id="modal-rules" role="dialog" aria-modal="true" aria-labelledby="rules-title" hidden>
+    <div class="modal__backdrop" data-close></div>
+    <div class="modal__sheet">
+      <header class="modal__head">
+        <h2 id="rules-title">Regeln</h2>
+        <button class="icon-btn icon-btn--sm" type="button" data-close aria-label="Schließen"><span data-icon="close" data-size="18"></span></button>
+      </header>
+      <ol class="rules-list" id="rules-list"></ol>
+      <footer class="modal__foot">
+        <button class="btn btn--primary btn--block" type="button" data-close>Verstanden</button>
+      </footer>
+    </div>
+  </div>
+
+  <div class="modal" id="modal-settings" role="dialog" aria-modal="true" aria-labelledby="settings-title" hidden>
+    <div class="modal__backdrop" data-close></div>
+    <div class="modal__sheet">
+      <header class="modal__head">
+        <h2 id="settings-title">Einstellungen</h2>
+        <button class="icon-btn icon-btn--sm" type="button" data-close aria-label="Schließen"><span data-icon="close" data-size="18"></span></button>
+      </header>
+      <div class="settings">
+        <label class="toggle-row">
+          <span class="toggle-row__text"><span class="toggle-row__label">Sound</span><span class="toggle-row__hint">Ticken, Explosion, Effekte</span></span>
+          <span class="switch"><input class="switch__input" type="checkbox" id="setting-sound"><span class="switch__track"></span></span>
+        </label>
+        <label class="toggle-row">
+          <span class="toggle-row__text"><span class="toggle-row__label">Vibration</span><span class="toggle-row__hint">Nur auf unterstützten Geräten</span></span>
+          <span class="switch"><input class="switch__input" type="checkbox" id="setting-vibration"><span class="switch__track"></span></span>
+        </label>
+        <button class="btn btn--ghost btn--block" id="setting-reset-decks" type="button">
+          <span data-icon="shuffle" data-size="20"></span><span>Fragen-Verlauf zurücksetzen</span>
+        </button>
+        <button class="btn btn--ghost btn--block" id="settings-install" type="button" hidden>
+          <span data-icon="download" data-size="20"></span><span>App installieren</span>
+        </button>
+        <a class="btn btn--ghost btn--block" id="settings-modern-games" href="./" target="_top" rel="noopener">
+          <span data-icon="external" data-size="20"></span><span>Mehr bei Modern Games</span>
+        </a>
+        <p class="settings__version" id="settings-version"></p>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <noscript><p class="noscript">Bitte JavaScript aktivieren, um Modern Party zu spielen.</p></noscript>
+</body>
+</html>

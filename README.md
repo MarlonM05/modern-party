@@ -1,0 +1,97 @@
+# Modern Party
+
+Mobile-First Party-Spiele-Sammlung als PWA – ein Handy, 3–20 Spieler, kein Login, kein Server, 100 % offline.
+Reines HTML, CSS und Vanilla JS (ES-Module), kein Build-Step. Läuft direkt auf GitHub Pages und lässt sich in „Modern Games“ einbinden.
+
+## Spiele
+
+| Spiel | Kurz erklärt |
+| --- | --- |
+| **Impostor** | Alle sehen per Gedrückthalten ein geheimes Wort – 1–3 Impostors nicht (optional mit Hinweis). Diskussions-Timer, dann Auflösung. |
+| **Wer hat die Bombe?** | Kategorie nennen, Handy weitergeben. Unsichtbarer Zufalls-Timer (15–45 s), schneller werdendes Ticken, BOOM + Verlierer-Wertung. |
+| **Chooser** | Finger-Picker (2–10 Finger), Team-Teiler (2 oder 3 Teams) und Glücksrad mit der Spielerliste für den PC. |
+| **Wer lügt?** | Alle lesen dieselbe Frage – eine Person unwissentlich eine andere. Antworten, echte Frage aufdecken, Lügner finden. |
+| **Wahrheit oder Pflicht** | Faire Spielerauswahl reihum, Stufen Entspannt / Mutig / Chaos, ein Joker pro Zug. |
+| **Taboom** | Zwei Teams, Begriff + 5 verbotene Wörter, 45/60/90 s, Erraten +1 / Skip 0 / Tabu −1, Ziel 10/20/30 Punkte. |
+| **Stirnraten** | Handy quer an die Stirn. Tippen (links/rechts) oder Neigungssensor (unten = richtig, oben = überspringen). |
+| **Karten-Klassiker** | Wer würde eher …?, 10/10 – aber …, Würdest du eher …? (mit Stimmzähler), 100 Fragen, Fake or Fakt (mit Erklärung). |
+
+Spielerliste, Einstellungen und gewählte Kategorien werden im `localStorage` gespeichert. Karten und Begriffe wiederholen sich innerhalb einer Sitzung erst, wenn ein Stapel durchgespielt ist (Shuffle-Bag in `js/deck.js`).
+
+## Projektstruktur
+
+```text
+index.html            App-Shell + Modals (Spieler, Regeln, Einstellungen)
+manifest.json         PWA-Manifest
+sw.js                 Service Worker (Cache-First mit Versionsnummer)
+assets/               icon.svg + PNG-Icons (iOS braucht PNG für den Home-Bildschirm)
+css/style.css         Theme „Midnight Neon Glass“, Layout, Komponenten
+css/animations.css    Übergänge, Bombe, Karten, Finger
+js/config.js          App-Name, Modern-Games-URL, Embed-Erkennung
+js/app.js             Router, State, LocalStorage, gemeinsame UI-Bausteine
+js/deck.js            Shuffle-Bag ohne Wiederholungen
+js/sound.js           Web-Audio-Sounds + sichere Vibration
+js/players.js         Spielerliste, Zufallsauswahl, Teams
+js/games/*.js         Ein Modul pro Spiel
+data/content.js       Alle Wörter, Fragen und Regeln
+```
+
+## Lokal starten
+
+```bash
+python3 -m http.server 5173
+```
+
+Dann `http://localhost:5173` öffnen. Auf `localhost` ist der Service Worker absichtlich aus, damit Änderungen sofort sichtbar sind. Zum Offline-Test `http://localhost:5173/?sw=1` aufrufen.
+
+Zum Testen auf dem Handy im selben WLAN die IP des Rechners verwenden (z. B. `http://192.168.0.10:5173`). Neigungssensor und Installation funktionieren erst über HTTPS, also auf GitHub Pages.
+
+## Auf GitHub Pages veröffentlichen
+
+1. Repository anlegen und den Inhalt dieses Ordners pushen.
+2. **Settings → Pages → Build and deployment → Deploy from a branch**, Branch `main`, Ordner `/ (root)`.
+3. Nach ca. 1 Minute läuft die App unter `https://marlonm05.github.io/modern-party/`.
+
+Repository: https://github.com/MarlonM05/modern-party
+
+Alle Pfade sind relativ (`./`), die App funktioniert daher in jedem Unterordner und unter eigener Domain.
+
+## In „Modern Games“ einbinden
+
+Als Link:
+
+```html
+<a href="https://marlonm05.github.io/modern-party/">Modern Party spielen</a>
+```
+
+Als `<iframe>`:
+
+```html
+<iframe
+  src="https://marlonm05.github.io/modern-party/?embed=true"
+  title="Modern Party"
+  style="width:100%;height:100dvh;border:0"
+  allow="screen-wake-lock; autoplay; accelerometer; gyroscope"
+></iframe>
+```
+
+Mit `?embed=true` (oder automatisch im iframe) werden der „Zurück zu Modern Games“-Link und der Installations-Hinweis ausgeblendet. `accelerometer; gyroscope` braucht der Neigungssensor beim Stirnraten im iframe.
+
+## Konfiguration
+
+`js/config.js`:
+
+| Schlüssel | Bedeutung |
+| --- | --- |
+| `APP_NAME` / `APP_TAGLINE` | Name und Untertitel in der Kopfzeile |
+| `MODERN_GAMES_URL` | Ziel des Zurück-Links |
+| `MIN_PLAYERS` / `MAX_PLAYERS` | Grenzen der Spielerliste |
+| `VERSION` | Anzeige in den Einstellungen |
+
+## Inhalte erweitern
+
+Alle Texte stehen in `data/content.js`. Neue Einträge einfach an die passende Liste anhängen; neue Kategorien bei Impostor, Bombe, Wer lügt? und Stirnraten erscheinen automatisch als Auswahl-Chip.
+
+## Updates ausrollen
+
+Der Service Worker cacht „Cache-First“. Nach jeder Änderung in `sw.js` die Konstante `VERSION` erhöhen und neue Dateien in `ASSETS` eintragen – sonst sehen installierte Apps die alte Version.
