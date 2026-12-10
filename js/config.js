@@ -11,7 +11,7 @@ function inIframe() {
 export const CONFIG = Object.freeze({
   APP_NAME: 'Modern Party',
   APP_TAGLINE: 'Partyspiele für ein Handy',
-  VERSION: '1.3.0',
+  VERSION: '1.3.1',
   MODERN_GAMES_URL: 'https://www.marlongames.com',
   STORAGE_KEY: 'modern-party:v1',
   MIN_PLAYERS: 3,

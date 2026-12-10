@@ -1,8 +1,7 @@
-const VERSION = 'modern-party-v1.3.0';
+const VERSION = 'modern-party-v1.3.1';
 
 const ASSETS = [
   './',
-  './index.html',
   './manifest.json',
   './assets/icon.svg',
   './assets/icon-180.png',
@@ -26,8 +25,24 @@ const ASSETS = [
   './data/content.js',
 ];
 
+const clean = (response) =>
+  response.redirected
+    ? response.blob().then((body) => new Response(body, { status: response.status, statusText: response.statusText, headers: response.headers }))
+    : response;
+
+async function precache() {
+  const cache = await caches.open(VERSION);
+  await Promise.all(
+    ASSETS.map(async (url) => {
+      const response = await fetch(url, { cache: 'reload' });
+      if (!response.ok) throw new Error(`${url}: ${response.status}`);
+      await cache.put(url, await clean(response));
+    }),
+  );
+}
+
 self.addEventListener('install', (event) => {
-  event.waitUntil(caches.open(VERSION).then((cache) => cache.addAll(ASSETS)).then(() => self.skipWaiting()));
+  event.waitUntil(precache().then(() => self.skipWaiting()));
 });
 
 self.addEventListener('activate', (event) => {
@@ -45,7 +60,10 @@ self.addEventListener('fetch', (event) => {
 
   if (request.mode === 'navigate') {
     event.respondWith(
-      caches.match('./index.html').then((cached) => cached || fetch(request)),
+      caches
+        .match('./')
+        .then((cached) => (cached ? clean(cached) : fetch(request)))
+        .catch(() => fetch(request)),
     );
     return;
   }
