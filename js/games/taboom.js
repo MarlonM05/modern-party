@@ -1,10 +1,15 @@
-import { h, icon, state, save, gameStore, onPlayersChange, view, panel, button, segmented, createTimer, formatTime } from '../app.js';
+import { h, icon, state, save, gameStore, onPlayersChange, view, panel, button, segmented, createTimer, formatTime, isAdult } from '../app.js';
 import { draw } from '../deck.js';
 import { sfx, haptic } from '../sound.js';
 import { TEAMS, makeTeams } from '../players.js';
-import { TABOOM } from '../../data/content.js';
+import { TABOOM, ADULT } from '../../data/content.js';
 
-const DEFAULTS = { seconds: 60, target: 20 };
+const DEFAULTS = { seconds: 60, target: 20, deck: 'normal' };
+const DECKS = {
+  normal: { label: 'Normal', list: TABOOM },
+  mixed: { label: 'Gemischt', list: [...TABOOM, ...ADULT.taboom] },
+  adult: { label: 'Nur 18+', list: ADULT.taboom },
+};
 const RESULTS = {
   ok: { label: 'Erraten', points: 1, icon: 'check' },
   skip: { label: 'Übersprungen', points: 0, icon: 'refresh' },
@@ -17,6 +22,8 @@ const signed = (n) => (n > 0 ? `+${n}` : n < 0 ? `−${Math.abs(n)}` : '0');
 
 export function mount(root) {
   const store = gameStore('taboom', DEFAULTS);
+  const deck = () => (isAdult() && DECKS[store.deck] ? store.deck : 'normal');
+  const nextWord = () => draw(`taboom:${deck()}`, DECKS[deck()].list);
   const game = { members: [[], []], scores: [0, 0], turn: 0, explainers: [0, 0] };
 
   let cleanups = [];
@@ -84,6 +91,19 @@ export function mount(root) {
                 })
               : h('p', { class: 'muted small' }, 'Ab 4 eingetragenen Spielern werden die Teams automatisch gebildet.'),
           ),
+          isAdult()
+            ? panel(
+                'Begriffe',
+                segmented({
+                  options: Object.entries(DECKS).map(([value, d]) => ({ value, label: d.label })),
+                  value: deck(),
+                  onChange: (value) => {
+                    store.deck = value;
+                    save();
+                  },
+                }),
+              )
+            : null,
           panel(
             'Rundenzeit',
             segmented({
@@ -147,7 +167,7 @@ export function mount(root) {
     reset();
     const total = store.seconds * 1000;
     const results = [];
-    let current = draw('taboom', TABOOM);
+    let current = nextWord();
     let lastSecond = null;
 
     const time = h('span', { class: 'tb-time' }, formatTime(total));
@@ -211,7 +231,7 @@ export function mount(root) {
       else if (kind === 'taboo') sfx.error();
       else sfx.click();
       haptic(kind === 'taboo' ? [30, 40, 30] : 12);
-      current = draw('taboom', TABOOM);
+      current = nextWord();
       showCard();
     }
 

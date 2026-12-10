@@ -1,15 +1,14 @@
-import { h, icon, state, save, gameStore, onPlayersChange, view, panel, button, chips, playersPanel, holdToReveal } from '../app.js';
+import { h, icon, state, save, gameStore, onPlayersChange, view, panel, button, chips, playersPanel, holdToReveal, withAdult } from '../app.js';
 import { CONFIG } from '../config.js';
 import { drawFrom, pickRandom } from '../deck.js';
 import { sfx, haptic } from '../sound.js';
-import { LIAR } from '../../data/content.js';
-
-const CATEGORIES = Object.keys(LIAR);
-const DEFAULTS = { categories: CATEGORIES };
+import { LIAR, ADULT } from '../../data/content.js';
 
 export function mount(root) {
-  const store = gameStore('liar', DEFAULTS);
-  store.categories = store.categories.filter((name) => LIAR[name]);
+  const SOURCE = withAdult(LIAR, ADULT.liar);
+  const CATEGORIES = Object.keys(SOURCE);
+  const store = gameStore('liar', { categories: CATEGORIES });
+  store.categories = store.categories.filter((name) => SOURCE[name]);
   if (!store.categories.length) store.categories = [...CATEGORIES];
 
   let unsubscribe = null;
@@ -52,7 +51,7 @@ export function mount(root) {
   function startRound() {
     const players = [...state.players];
     if (players.length < CONFIG.MIN_PLAYERS) return setup();
-    const { category, item } = drawFrom('liar', store.categories, LIAR);
+    const { category, item } = drawFrom('liar', store.categories, SOURCE);
     pass({ players, category, ...item, liar: pickRandom(players), starter: pickRandom(players) }, 0);
   }
 

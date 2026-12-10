@@ -5,14 +5,14 @@ import { resetDecks } from './deck.js';
 import { RULES } from '../data/content.js';
 
 export const GAMES = [
-  { id: 'impostor', title: 'Impostor', tagline: 'Einer kennt das Wort nicht.', accent: '#22E4FF', icon: 'mask', load: () => import('./games/impostor.js') },
-  { id: 'bomb', title: 'Wer hat die Bombe?', tagline: 'Begriff nennen, weitergeben – bevor es knallt.', accent: '#FF6B3D', icon: 'bomb', load: () => import('./games/bomb.js') },
-  { id: 'chooser', title: 'Chooser', tagline: 'Finger drauf – das Schicksal wählt.', accent: '#7CFF6B', icon: 'target', load: () => import('./games/chooser.js') },
-  { id: 'liar', title: 'Wer lügt?', tagline: 'Einer hat eine andere Frage.', accent: '#FFC53D', icon: 'question', load: () => import('./games/liar.js') },
-  { id: 'truthOrDare', title: 'Wahrheit oder Pflicht', tagline: 'Entspannt, mutig oder Chaos.', accent: '#A78BFA', icon: 'flame', load: () => import('./games/truthOrDare.js') },
-  { id: 'taboom', title: 'Taboom', tagline: 'Erklären ohne verbotene Wörter.', accent: '#FF4FD8', icon: 'chat', load: () => import('./games/taboom.js') },
-  { id: 'charades', title: 'Stirnraten', tagline: 'Handy an die Stirn, alle helfen.', accent: '#38BDF8', icon: 'spark', load: () => import('./games/charades.js') },
-  { id: 'cards', title: 'Karten-Klassiker', tagline: 'Wer würde eher, 10/10, Fake or Fakt …', accent: '#34D399', icon: 'cards', load: () => import('./games/cardsHub.js') },
+  { id: 'impostor', players: '3+', adult: true, title: 'Impostor', tagline: 'Einer kennt das Wort nicht.', accent: '#22E4FF', icon: 'mask', load: () => import('./games/impostor.js') },
+  { id: 'bomb', players: '2+', adult: true, title: 'Wer hat die Bombe?', tagline: 'Begriff nennen, weitergeben – bevor es knallt.', accent: '#FF6B3D', icon: 'bomb', load: () => import('./games/bomb.js') },
+  { id: 'chooser', players: '2+', adult: false, title: 'Chooser', tagline: 'Finger drauf – das Schicksal wählt.', accent: '#7CFF6B', icon: 'target', load: () => import('./games/chooser.js') },
+  { id: 'liar', players: '3+', adult: true, title: 'Wer lügt?', tagline: 'Einer hat eine andere Frage.', accent: '#FFC53D', icon: 'question', load: () => import('./games/liar.js') },
+  { id: 'truthOrDare', players: '2+', adult: true, title: 'Wahrheit oder Pflicht', tagline: 'Entspannt, mutig oder Chaos.', accent: '#A78BFA', icon: 'flame', load: () => import('./games/truthOrDare.js') },
+  { id: 'taboom', players: '4+', adult: true, title: 'Taboom', tagline: 'Erklären ohne verbotene Wörter.', accent: '#FF4FD8', icon: 'chat', load: () => import('./games/taboom.js') },
+  { id: 'charades', players: '2+', adult: true, title: 'Stirnraten', tagline: 'Handy an die Stirn, alle helfen.', accent: '#38BDF8', icon: 'spark', load: () => import('./games/charades.js') },
+  { id: 'cards', players: '2+', adult: true, title: 'Karten-Klassiker', tagline: 'Wer würde eher, 10/10, Fake or Fakt …', accent: '#34D399', icon: 'cards', load: () => import('./games/cardsHub.js') },
 ];
 
 const ICONS = {
@@ -69,7 +69,7 @@ export function h(tag, props, ...children) {
 
 /* ---------- State & Persistenz ---------- */
 
-const DEFAULT_STATE = { players: [], settings: { sound: true, vibration: true }, games: {}, installDismissed: false };
+const DEFAULT_STATE = { players: [], settings: { sound: true, vibration: true, adult: false }, games: {}, installDismissed: false };
 
 function loadState() {
   const base = JSON.parse(JSON.stringify(DEFAULT_STATE));
@@ -103,6 +103,12 @@ export function gameStore(id, defaults) {
 }
 
 const playerListeners = new Set();
+
+export const isAdult = () => Boolean(state.settings.adult);
+
+export function withAdult(base, extra) {
+  return isAdult() && extra ? { ...base, ...extra } : base;
+}
 
 export function onPlayersChange(fn) {
   playerListeners.add(fn);
@@ -509,6 +515,13 @@ function bindSettings() {
   };
   sound.addEventListener('change', update);
   vibration.addEventListener('change', update);
+  const adult = $('#setting-adult');
+  adult.checked = isAdult();
+  adult.addEventListener('change', () => {
+    const wanted = adult.checked;
+    adult.checked = isAdult();
+    setAdult(wanted);
+  });
   $('#setting-reset-decks').addEventListener('click', () => {
     resetDecks();
     sfx.click();
@@ -526,6 +539,73 @@ function bindModals() {
   document.addEventListener('keydown', (event) => {
     if (event.key === 'Escape') closeModals();
   });
+}
+
+/* ---------- 18+ Modus ---------- */
+
+async function enableAdultCategories() {
+  const { ADULT } = await import('../data/content.js');
+  ['impostor', 'bomb', 'liar', 'charades'].forEach((id) => {
+    const store = state.games[id];
+    if (!store?.categories) return;
+    Object.keys(ADULT[id]).forEach((name) => {
+      if (!store.categories.includes(name)) store.categories.push(name);
+    });
+  });
+  save();
+}
+
+function applyAdult() {
+  const on = isAdult();
+  document.documentElement.classList.toggle('is-adult', on);
+  $('#setting-adult').checked = on;
+  renderModeSwitch();
+  document.querySelectorAll('.game-card').forEach((card) => card.classList.toggle('has-adult', on && card.dataset.adult === 'true'));
+}
+
+async function commitAdult(on) {
+  state.settings.adult = on;
+  if (on) await enableAdultCategories();
+  save();
+  applyAdult();
+  haptic(on ? [20, 40, 20] : 10);
+  if (on) sfx.reveal();
+  else sfx.click();
+  toast(on ? '18+ Modus an – anzügliche Inhalte sind freigeschaltet.' : '18+ Modus aus.');
+}
+
+export function setAdult(on) {
+  if (on === isAdult()) return;
+  if (!on) return commitAdult(false);
+  openModal('modal-age');
+}
+
+function bindAgeGate() {
+  $('#age-confirm').addEventListener('click', () => {
+    closeModal($('#modal-age'));
+    commitAdult(true);
+  });
+}
+
+function renderModeSwitch() {
+  const box = $('#mode-switch');
+  const on = isAdult();
+  const option = (value, title, hint) =>
+    h(
+      'button',
+      {
+        type: 'button',
+        class: `mode-option${on === value ? ' is-active' : ''}${value ? ' mode-option--adult' : ''}`,
+        'aria-pressed': String(on === value),
+        onclick: () => {
+          sfx.click();
+          setAdult(value);
+        },
+      },
+      h('strong', {}, title),
+      h('span', {}, hint),
+    );
+  box.replaceChildren(option(false, 'Normal', 'Für jede Runde'), option(true, '18+', 'Anzüglich & frech'));
 }
 
 /* ---------- Home ---------- */
@@ -560,6 +640,7 @@ function gameCard(game) {
     {
       type: 'button',
       class: `game-card${ready ? '' : ' is-soon'}`,
+      'data-adult': String(game.adult),
       style: { '--accent': game.accent },
       disabled: !ready,
       onclick: () => {
@@ -569,7 +650,12 @@ function gameCard(game) {
         cameFromHome = true;
       },
     },
-    h('span', { class: 'game-card__icon' }, icon(game.icon, 26)),
+    h(
+      'span',
+      { class: 'game-card__top' },
+      h('span', { class: 'game-card__icon' }, icon(game.icon, 26)),
+      h('span', { class: 'game-card__badges' }, h('span', { class: 'game-card__adult' }, '18+'), h('span', { class: 'game-card__players' }, icon('users', 13), game.players)),
+    ),
     h('span', { class: 'game-card__title' }, game.title),
     h('span', { class: 'game-card__tag' }, game.tagline),
     ready ? null : h('span', { class: 'badge' }, 'Bald'),
@@ -734,9 +820,11 @@ function init() {
   bindModals();
   bindPlayers();
   bindSettings();
+  bindAgeGate();
   bindViewport();
 
   $('#game-grid').replaceChildren(...GAMES.map(gameCard));
+  applyAdult();
   $('#btn-back').addEventListener('click', () => {
     sfx.click();
     goHome();

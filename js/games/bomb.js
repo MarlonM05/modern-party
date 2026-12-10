@@ -1,10 +1,8 @@
-import { h, icon, state, save, gameStore, view, panel, button, chips, openPlayers } from '../app.js';
+import { h, icon, state, save, gameStore, view, panel, button, chips, openPlayers, withAdult } from '../app.js';
 import { drawFrom } from '../deck.js';
 import { sfx, haptic } from '../sound.js';
-import { BOMB } from '../../data/content.js';
+import { BOMB, ADULT } from '../../data/content.js';
 
-const CATEGORIES = Object.keys(BOMB);
-const DEFAULTS = { categories: CATEGORIES };
 const MIN_FUSE = 15000;
 const MAX_FUSE = 45000;
 
@@ -27,8 +25,10 @@ const BOMB_SVG = `<svg viewBox="0 0 200 200" aria-hidden="true">
 </svg>`;
 
 export function mount(root) {
-  const store = gameStore('bomb', DEFAULTS);
-  store.categories = store.categories.filter((name) => BOMB[name]);
+  const SOURCE = withAdult(BOMB, ADULT.bomb);
+  const CATEGORIES = Object.keys(SOURCE);
+  const store = gameStore('bomb', { categories: CATEGORIES });
+  store.categories = store.categories.filter((name) => SOURCE[name]);
   if (!store.categories.length) store.categories = [...CATEGORIES];
 
   const losses = new Map();
@@ -38,7 +38,7 @@ export function mount(root) {
     timeoutId = null;
   };
   const render = (node) => root.replaceChildren(node);
-  const nextPrompt = () => drawFrom('bomb', store.categories, BOMB).item;
+  const nextPrompt = () => drawFrom('bomb', store.categories, SOURCE).item;
 
   function scoreboard() {
     const rows = [...losses.entries()]

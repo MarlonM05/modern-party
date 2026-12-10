@@ -1,7 +1,7 @@
-import { h, icon, state, save, gameStore, onPlayersChange, view, panel, button, segmented, playersPanel } from '../app.js';
+import { h, icon, state, save, gameStore, onPlayersChange, view, panel, button, segmented, playersPanel, isAdult } from '../app.js';
 import { draw, pickRandom } from '../deck.js';
 import { sfx, haptic } from '../sound.js';
-import { TRUTH_OR_DARE } from '../../data/content.js';
+import { TRUTH_OR_DARE, ADULT } from '../../data/content.js';
 
 const MIN_PLAYERS = 2;
 const LEVELS = [
@@ -9,6 +9,8 @@ const LEVELS = [
   { value: 'brave', label: 'Mutig', hint: 'Persönlicher – mit etwas Überwindung.' },
   { value: 'chaos', label: 'Chaos', hint: 'Für eingespielte Runden, die sich gut kennen.' },
 ];
+const ADULT_LEVEL = { value: 'adult', label: '18+', hint: 'Flirty und anzüglich. Jede Pflicht darf abgelehnt werden.' };
+const DECKS = { ...TRUTH_OR_DARE, adult: ADULT.truthOrDare };
 const TYPES = {
   truth: { label: 'Wahrheit', icon: 'question' },
   dare: { label: 'Pflicht', icon: 'flame' },
@@ -16,7 +18,8 @@ const TYPES = {
 
 export function mount(root) {
   const store = gameStore('truthOrDare', { level: 'relaxed' });
-  if (!TRUTH_OR_DARE[store.level]) store.level = 'relaxed';
+  const levels = isAdult() ? [...LEVELS, ADULT_LEVEL] : LEVELS;
+  if (!levels.some((level) => level.value === store.level)) store.level = 'relaxed';
 
   let unsubscribe = null;
   const reset = () => {
@@ -24,7 +27,7 @@ export function mount(root) {
     unsubscribe = null;
   };
   const render = (node) => root.replaceChildren(node);
-  const levelOf = (value) => LEVELS.find((level) => level.value === value);
+  const levelOf = (value) => levels.find((level) => level.value === value);
 
   function setup() {
     reset();
@@ -43,7 +46,7 @@ export function mount(root) {
           panel(
             'Stufe',
             segmented({
-              options: LEVELS,
+              options: levels,
               value: store.level,
               onChange: (value) => {
                 store.level = value;
@@ -77,7 +80,7 @@ export function mount(root) {
     haptic(15);
     render(
       view({
-        className: 'view--center',
+        className: `view--center${store.level === 'adult' ? ' view--adult' : ''}`,
         body: [
           h('span', { class: 'badge' }, levelOf(store.level).label),
           h('p', { class: 'eyebrow' }, 'Du bist dran'),
@@ -92,13 +95,13 @@ export function mount(root) {
   }
 
   function card(player, type, canSkip) {
-    const list = TRUTH_OR_DARE[store.level][type];
+    const list = DECKS[store.level][type];
     const text = fillNames(draw(`tod:${store.level}:${type}`, list), player);
     const meta = TYPES[type];
     sfx.reveal();
     render(
       view({
-        className: 'view--center',
+        className: `view--center${store.level === 'adult' ? ' view--adult' : ''}`,
         body: [
           h('p', { class: 'eyebrow' }, player.name),
           h(

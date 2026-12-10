@@ -18,6 +18,17 @@ Reines HTML, CSS und Vanilla JS (ES-Module), kein Build-Step. Läuft direkt auf 
 | **Stirnraten** | Handy quer an die Stirn. Tippen (links/rechts) oder Neigungssensor (unten = richtig, oben = überspringen). |
 | **Karten-Klassiker** | Wer würde eher …?, 10/10 – aber …, Würdest du eher …? (mit Stimmzähler), 100 Fragen, Fake or Fakt (mit Erklärung). |
 
+### 18+ Modus
+
+Auf der Startseite (oder in den Einstellungen) lässt sich der **18+ Modus** einschalten – nach einer Bestätigung, dass alle mindestens 18 sind. Er schaltet anzügliche Inhalte rund um Flirten, Dating, Sex und Alkohol frei:
+
+- Impostor, Bombe, Wer lügt?, Stirnraten: zusätzliche 18+ Kategorien
+- Wahrheit oder Pflicht: Stufe „18+“ (jede Pflicht darf abgelehnt werden)
+- Taboom: Begriffe „Normal“, „Gemischt“ oder „Nur 18+“
+- Karten-Klassiker: „Ich hab noch nie …“, „Wer würde eher … 18+“, „Würdest du eher … 18+“, „Spicy Fragen“
+
+Die Inhalte stehen in `data/content.js` unter `ADULT`.
+
 Spielerliste, Einstellungen und gewählte Kategorien werden im `localStorage` gespeichert. Karten und Begriffe wiederholen sich innerhalb einer Sitzung erst, wenn ein Stapel durchgespielt ist (Shuffle-Bag in `js/deck.js`).
 
 ## Projektstruktur

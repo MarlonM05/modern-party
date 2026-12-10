@@ -1,10 +1,8 @@
-import { h, icon, save, gameStore, view, panel, button, segmented, toggle, chips, createTimer, formatTime, toast } from '../app.js';
+import { h, icon, save, gameStore, view, panel, button, segmented, toggle, chips, createTimer, formatTime, toast, withAdult } from '../app.js';
 import { drawFrom } from '../deck.js';
 import { sfx, haptic } from '../sound.js';
-import { CHARADES } from '../../data/content.js';
+import { CHARADES, ADULT } from '../../data/content.js';
 
-const CATEGORIES = Object.keys(CHARADES);
-const DEFAULTS = { categories: CATEGORIES, seconds: 60, tilt: true };
 const TILT_TRIGGER = 0.55;
 const TILT_NEUTRAL = 0.3;
 const FEEDBACK_MS = 450;
@@ -39,8 +37,10 @@ function watchTilt(onTilt) {
 }
 
 export function mount(root) {
-  const store = gameStore('charades', DEFAULTS);
-  store.categories = store.categories.filter((name) => CHARADES[name]);
+  const SOURCE = withAdult(CHARADES, ADULT.charades);
+  const CATEGORIES = Object.keys(SOURCE);
+  const store = gameStore('charades', { categories: CATEGORIES, seconds: 60, tilt: true });
+  store.categories = store.categories.filter((name) => SOURCE[name]);
   if (!store.categories.length) store.categories = [...CATEGORIES];
 
   let cleanups = [];
@@ -136,7 +136,7 @@ export function mount(root) {
   function play(el, tilt) {
     const total = store.seconds * 1000;
     const results = [];
-    let current = drawFrom('charades', store.categories, CHARADES);
+    let current = drawFrom('charades', store.categories, SOURCE);
     let locked = false;
     let lastSecond = null;
 
@@ -165,7 +165,7 @@ export function mount(root) {
       haptic(kind === 'ok' ? 25 : [15, 30, 15]);
       setTimeout(() => {
         el.classList.remove('is-ok', 'is-skip');
-        current = drawFrom('charades', store.categories, CHARADES);
+        current = drawFrom('charades', store.categories, SOURCE);
         showWord();
         locked = false;
       }, FEEDBACK_MS);

@@ -1,21 +1,20 @@
 import {
   h, icon, state, save, gameStore, onPlayersChange, view, panel, button, stepper, toggle,
-  segmented, chips, playersPanel, holdToReveal, timerRing, createTimer,
+  segmented, chips, playersPanel, holdToReveal, timerRing, createTimer, withAdult,
 } from '../app.js';
 import { CONFIG } from '../config.js';
 import { drawFrom, pickRandom } from '../deck.js';
 import { sfx, haptic } from '../sound.js';
 import { pickPlayers } from '../players.js';
-import { IMPOSTOR } from '../../data/content.js';
-
-const CATEGORIES = Object.keys(IMPOSTOR);
-const DEFAULTS = { impostors: 1, hint: true, minutes: 3, categories: CATEGORIES };
+import { IMPOSTOR, ADULT } from '../../data/content.js';
 
 const maxImpostors = (count) => Math.max(1, Math.min(3, Math.floor((count - 1) / 2)));
 
 export function mount(root) {
-  const store = gameStore('impostor', DEFAULTS);
-  store.categories = store.categories.filter((name) => IMPOSTOR[name]);
+  const SOURCE = withAdult(IMPOSTOR, ADULT.impostor);
+  const CATEGORIES = Object.keys(SOURCE);
+  const store = gameStore('impostor', { impostors: 1, hint: true, minutes: 3, categories: CATEGORIES });
+  store.categories = store.categories.filter((name) => SOURCE[name]);
   if (!store.categories.length) store.categories = [...CATEGORIES];
 
   let cleanups = [];
@@ -75,7 +74,7 @@ export function mount(root) {
   function startRound() {
     const players = [...state.players];
     if (players.length < CONFIG.MIN_PLAYERS) return setup();
-    const { category, item } = drawFrom('impostor', store.categories, IMPOSTOR);
+    const { category, item } = drawFrom('impostor', store.categories, SOURCE);
     const count = Math.min(store.impostors, maxImpostors(players.length));
     const round = {
       players,
