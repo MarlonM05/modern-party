@@ -8,6 +8,7 @@ export const GAMES = [
   { id: 'impostor', players: '3+', adult: true, title: 'Impostor', tagline: 'Einer kennt das Wort nicht.', accent: '#22E4FF', icon: 'mask', load: () => import('./games/impostor.js') },
   { id: 'bomb', players: '2+', adult: true, title: 'Wer hat die Bombe?', tagline: 'Begriff nennen, weitergeben – bevor es knallt.', accent: '#FF6B3D', icon: 'bomb', load: () => import('./games/bomb.js') },
   { id: 'chooser', players: '2+', adult: false, title: 'Chooser', tagline: 'Finger drauf – das Schicksal wählt.', accent: '#7CFF6B', icon: 'target', load: () => import('./games/chooser.js') },
+  { id: 'reaction', players: '2+', adult: false, title: 'Reaktionsduell', tagline: 'Grün? Tippen! Wer zuerst tippt, gewinnt.', accent: '#F43F5E', icon: 'bolt', load: () => import('./games/reaction.js') },
   { id: 'liar', players: '3+', adult: true, title: 'Wer lügt?', tagline: 'Einer hat eine andere Frage.', accent: '#FFC53D', icon: 'question', load: () => import('./games/liar.js') },
   { id: 'truthOrDare', players: '2+', adult: true, title: 'Wahrheit oder Pflicht', tagline: 'Entspannt, mutig oder Chaos.', accent: '#A78BFA', icon: 'flame', load: () => import('./games/truthOrDare.js') },
   { id: 'taboom', players: '4+', adult: true, title: 'Taboom', tagline: 'Erklären ohne verbotene Wörter.', accent: '#FF4FD8', icon: 'chat', load: () => import('./games/taboom.js') },
@@ -42,6 +43,7 @@ const ICONS = {
   lock: '<rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 018 0v4"/>',
   shuffle: '<path d="M3 7h3c5 0 7 10 12 10h3M3 17h3c2 0 3.5-1.5 4.5-3.5M13.5 10C14.5 8.5 16 7 18 7h3M18 4l3 3-3 3M18 14l3 3-3 3"/>',
   trash: '<path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/>',
+  bolt: '<path d="M13 2L4 14h7l-1 8 9-12h-7z"/>',
 };
 
 const $ = (selector) => document.querySelector(selector);
