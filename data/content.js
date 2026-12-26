@@ -16,6 +16,12 @@ export const RULES = {
     'Teams: Gleiches Prinzip, die Finger werden fair in 2 oder 3 farbige Teams aufgeteilt.',
     'Rad: Dreht ein Glücksrad mit eurer Spielerliste – ideal am PC ohne Touchscreen.',
   ],
+  reaction: [
+    'Legt das Handy flach zwischen zwei Spieler. Beide halten einen Finger bereit.',
+    'Nach „Los“ bleibt das Feld rot und die Wartezeit ist zufällig. Wird es grün und zeigt JETZT!, tippt so schnell ihr könnt auf eure Hälfte.',
+    'Wer zuerst tippt, gewinnt die Runde. Wer zu früh tippt, verliert sie sofort (Falschstart).',
+    'Turnier: Alle aus der Spielerliste treten im K.O.-System an, bei ungerader Zahl gibt es ein Freilos. Die schnellste Zeit wird als Rekord gespeichert.',
+  ],
   liar: [
     'Jeder liest heimlich per Gedrückthalten eine Frage. Einer bekommt – ohne es zu wissen – eine andere.',
     'Reihum nennt jeder laut nur seine Antwort. Danach wird die echte Frage aufgedeckt.',
