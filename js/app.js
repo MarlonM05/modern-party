@@ -9,6 +9,7 @@ export const GAMES = [
   { id: 'bomb', players: '2+', adult: true, title: 'Wer hat die Bombe?', tagline: 'Begriff nennen, weitergeben – bevor es knallt.', accent: '#FF6B3D', icon: 'bomb', load: () => import('./games/bomb.js') },
   { id: 'chooser', players: '2+', adult: false, title: 'Chooser', tagline: 'Finger drauf – das Schicksal wählt.', accent: '#7CFF6B', icon: 'target', load: () => import('./games/chooser.js') },
   { id: 'reaction', players: '2+', adult: false, title: 'Reaktionsduell', tagline: 'Grün? Tippen! Wer zuerst tippt, gewinnt.', accent: '#F43F5E', icon: 'bolt', load: () => import('./games/reaction.js') },
+  { id: 'sync', players: '4+', adult: false, title: 'Gleichklang', tagline: 'Alle rufen dasselbe Wort – oder nicht?', accent: '#2DD4BF', icon: 'rings', load: () => import('./games/sync.js') },
   { id: 'liar', players: '3+', adult: true, title: 'Wer lügt?', tagline: 'Einer hat eine andere Frage.', accent: '#FFC53D', icon: 'question', load: () => import('./games/liar.js') },
   { id: 'truthOrDare', players: '2+', adult: true, title: 'Wahrheit oder Pflicht', tagline: 'Entspannt, mutig oder Chaos.', accent: '#A78BFA', icon: 'flame', load: () => import('./games/truthOrDare.js') },
   { id: 'taboom', players: '4+', adult: true, title: 'Taboom', tagline: 'Erklären ohne verbotene Wörter.', accent: '#FF4FD8', icon: 'chat', load: () => import('./games/taboom.js') },
@@ -44,6 +45,7 @@ const ICONS = {
   shuffle: '<path d="M3 7h3c5 0 7 10 12 10h3M3 17h3c2 0 3.5-1.5 4.5-3.5M13.5 10C14.5 8.5 16 7 18 7h3M18 4l3 3-3 3M18 14l3 3-3 3"/>',
   trash: '<path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/>',
   bolt: '<path d="M13 2L4 14h7l-1 8 9-12h-7z"/>',
+  rings: '<circle cx="9" cy="12" r="6"/><circle cx="15" cy="12" r="6"/>',
 };
 
 const $ = (selector) => document.querySelector(selector);
