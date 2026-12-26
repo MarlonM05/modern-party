@@ -2563,3 +2563,28 @@ html.is-adult #screen-home {
   letter-spacing: 0.2em;
   color: var(--muted);
 }
+
+/* ---------- Gleichklang ---------- */
+
+.sync-count {
+  min-height: 1.1em;
+  font-size: clamp(64px, 24vw, 120px);
+  font-weight: 950;
+  letter-spacing: -0.04em;
+  line-height: 1;
+  color: var(--accent);
+  text-shadow: 0 0 40px color-mix(in srgb, var(--accent) 60%, transparent);
+  font-variant-numeric: tabular-nums;
+}
+
+.sync-count.is-now {
+  font-size: clamp(48px, 18vw, 92px);
+  color: #4ade80;
+  text-shadow: 0 0 40px rgba(74, 222, 128, 0.6);
+}
+
+.sync-pending {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--text);
+}
