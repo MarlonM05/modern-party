@@ -4,7 +4,7 @@ let bags = loadBags();
 
 function loadBags() {
   try {
-    return JSON.parse(sessionStorage.getItem(STORE_KEY)) || {};
+    return JSON.parse(localStorage.getItem(STORE_KEY)) || {};
   } catch {
     return {};
   }
@@ -12,7 +12,7 @@ function loadBags() {
 
 function persist() {
   try {
-    sessionStorage.setItem(STORE_KEY, JSON.stringify(bags));
+    localStorage.setItem(STORE_KEY, JSON.stringify(bags));
   } catch {
     /* Speicher nicht verfügbar – Bag lebt nur im RAM weiter */
   }

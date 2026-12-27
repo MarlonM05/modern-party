@@ -1,4 +1,4 @@
-const VERSION = 'modern-party-v1.5.0';
+const VERSION = 'modern-party-v1.6.0';
 
 const ASSETS = [
   './',
@@ -14,6 +14,7 @@ const ASSETS = [
   './js/deck.js',
   './js/sound.js',
   './js/players.js',
+  './js/scores.js',
   './js/games/impostor.js',
   './js/games/bomb.js',
   './js/games/chooser.js',

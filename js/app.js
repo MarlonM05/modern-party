@@ -345,22 +345,46 @@ export function createTimer({ duration, onTick, onEnd, interval = 200 }) {
     remaining = Math.max(0, endAt - performance.now());
     onTick?.(remaining);
     if (remaining > 0) return;
-    stop();
+    end();
     onEnd?.();
+  };
+  const run = () => {
+    if (id || remaining <= 0) return;
+    endAt = performance.now() + remaining;
+    id = setInterval(tick, interval);
+    tick();
+  };
+  const halt = () => {
+    if (!id) return;
+    remaining = Math.max(0, endAt - performance.now());
+    stop();
+  };
+  // Handy gesperrt oder App gewechselt: Die Zeit bleibt stehen und läuft danach weiter
+  let away = false;
+  const onVisibility = () => {
+    if (document.hidden && id) {
+      away = true;
+      halt();
+    } else if (!document.hidden && away) {
+      away = false;
+      run();
+    }
+  };
+  const end = () => {
+    away = false;
+    stop();
+    document.removeEventListener('visibilitychange', onVisibility);
   };
   return {
     start() {
-      if (id || remaining <= 0) return;
-      endAt = performance.now() + remaining;
-      id = setInterval(tick, interval);
-      tick();
+      document.addEventListener('visibilitychange', onVisibility);
+      run();
     },
     pause() {
-      if (!id) return;
-      remaining = Math.max(0, endAt - performance.now());
-      stop();
+      away = false;
+      halt();
     },
-    stop,
+    stop: end,
     get running() {
       return id !== null;
     },
@@ -382,6 +406,7 @@ function closeModal(modal) {
   modal.classList.remove('is-open');
   modal.closeTimer = setTimeout(() => {
     modal.hidden = true;
+    applyUpdate();
   }, 240);
 }
 
@@ -758,6 +783,10 @@ async function route() {
   const game = GAMES.find((g) => g.id === id && g.load);
   closeModals();
   stopGame();
+  if (updateReady) {
+    location.reload();
+    return;
+  }
   if (!game) {
     cameFromHome = false;
     setAccent(null);
@@ -802,7 +831,29 @@ function bindViewport() {
 
 function registerServiceWorker() {
   if (!('serviceWorker' in navigator) || !window.isSecureContext || IS_DEV) return;
-  navigator.serviceWorker.register('./sw.js').catch(() => {});
+  const { serviceWorker } = navigator;
+  const hadVersion = Boolean(serviceWorker.controller);
+  serviceWorker.addEventListener('controllerchange', () => {
+    if (!hadVersion || updateReady) return;
+    updateReady = true;
+    applyUpdate();
+  });
+  serviceWorker
+    .register('./sw.js', { updateViaCache: 'none' })
+    .then((registration) => {
+      document.addEventListener('visibilitychange', () => {
+        if (document.visibilityState === 'visible') registration.update().catch(() => {});
+      });
+    })
+    .catch(() => {});
+}
+
+/* Neue Version geladen: auf der Startseite sofort neu starten, mitten im Spiel erst danach */
+let updateReady = false;
+
+function applyUpdate() {
+  if (!updateReady || activeGame || document.querySelector('.modal:not([hidden])')) return;
+  location.reload();
 }
 
 function init() {

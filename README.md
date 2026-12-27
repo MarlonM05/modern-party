@@ -9,15 +9,15 @@ Reines HTML, CSS und Vanilla JS (ES-Module), kein Build-Step. Läuft direkt auf 
 
 | Spiel | Kurz erklärt |
 | --- | --- |
-| **Impostor** | Alle sehen per Gedrückthalten ein geheimes Wort – 1–3 Impostors nicht (optional mit Hinweis). Diskussions-Timer, dann Auflösung. |
+| **Impostor** | Alle sehen per Gedrückthalten ein geheimes Wort – 1–3 Impostors nicht (optional mit Hinweis). Diskussions-Timer, Abstimmung, letzte Rate-Chance und Punktestand. |
 | **Wer hat die Bombe?** | Kategorie nennen, Handy weitergeben. Unsichtbarer Zufalls-Timer (15–45 s), schneller werdendes Ticken, BOOM + Verlierer-Wertung. |
 | **Chooser** | Finger-Picker (2–10 Finger), Team-Teiler (2 oder 3 Teams) und Glücksrad mit der Spielerliste für den PC. |
 | **Reaktionsduell** | Handy flach zwischen zwei Spieler. Rot = warten, Grün = tippen. Falschstart verliert die Runde. K.O.-Turnier mit der Spielerliste oder schnelles Duell, Best of 1/3/5, Rekordzeit wird gespeichert. |
 | **Gleichklang** | Eigenes Teamspiel: Karte mit Aufgabe, nach 3-2-1 rufen alle im Team gleichzeitig ein Wort. Stimmt es überein, gibt es einen Punkt. Danach sichern oder weiterraten (bei Abweichung sind offene Punkte weg). 2 oder 3 Teams, Ziel 5/7/10 Punkte, 100 Karten in 4 Kategorien. |
-| **Wer lügt?** | Alle lesen dieselbe Frage – eine Person unwissentlich eine andere. Antworten, echte Frage aufdecken, Lügner finden. |
+| **Wer lügt?** | Alle lesen dieselbe Frage – eine Person unwissentlich eine andere. Antworten, echte Frage aufdecken, abstimmen, Punkte sammeln. |
 | **Wahrheit oder Pflicht** | Faire Spielerauswahl reihum, Stufen Entspannt / Mutig / Chaos, ein Joker pro Zug. |
 | **Taboom** | Zwei Teams, Begriff + 5 verbotene Wörter, 45/60/90 s, Erraten +1 / Skip 0 / Tabu −1, Ziel 10/20/30 Punkte. |
-| **Stirnraten** | Handy quer an die Stirn. Tippen (links/rechts) oder Neigungssensor (unten = richtig, oben = überspringen). |
+| **Stirnraten** | Handy quer an die Stirn. Tippen (links/rechts) oder Neigungssensor (unten = richtig, oben = überspringen). Reihum mit Punkten und Siegerehrung oder freies Spiel, mit Pause. |
 | **Karten-Klassiker** | Wer würde eher …?, 10/10 – aber …, Würdest du eher …? (mit Stimmzähler), 100 Fragen, Fake or Fakt (mit Erklärung). |
 
 ### 18+ Modus
@@ -31,7 +31,7 @@ Auf der Startseite (oder in den Einstellungen) lässt sich der **18+ Modus** ein
 
 Die Inhalte stehen in `data/content.js` unter `ADULT`.
 
-Spielerliste, Einstellungen und gewählte Kategorien werden im `localStorage` gespeichert. Karten und Begriffe wiederholen sich innerhalb einer Sitzung erst, wenn ein Stapel durchgespielt ist (Shuffle-Bag in `js/deck.js`).
+Spielerliste, Einstellungen und gewählte Kategorien werden im `localStorage` gespeichert. Karten und Begriffe wiederholen sich auch nach dem Schließen erst, wenn ein Stapel durchgespielt ist (Shuffle-Bag in `js/deck.js`).
 
 ## Projektstruktur
 
@@ -47,6 +47,7 @@ js/app.js             Router, State, LocalStorage, gemeinsame UI-Bausteine
 js/deck.js            Shuffle-Bag ohne Wiederholungen
 js/sound.js           Web-Audio-Sounds + sichere Vibration
 js/players.js         Spielerliste, Zufallsauswahl, Teams
+js/scores.js          Punktestand und Abstimmung für mehrere Spiele
 js/games/*.js         Ein Modul pro Spiel
 data/content.js       Alle Wörter, Fragen und Regeln
 ```
