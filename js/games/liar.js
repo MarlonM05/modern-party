@@ -2,6 +2,7 @@ import { h, icon, state, save, gameStore, onPlayersChange, view, panel, button, 
 import { CONFIG } from '../config.js';
 import { drawFrom, pickRandom } from '../deck.js';
 import { sfx, haptic } from '../sound.js';
+import { addPoints, pickPeople, scorePanel, scoreRows } from '../scores.js';
 import { LIAR, ADULT } from '../../data/content.js';
 
 export function mount(root) {
@@ -42,6 +43,7 @@ export function mount(root) {
               },
             }),
           ),
+          scorePanel(store, setup),
         ],
         dock: [button('Runde starten', { iconName: 'play', disabled: state.players.length < CONFIG.MIN_PLAYERS, onClick: startRound })],
       }),
@@ -117,23 +119,53 @@ export function mount(root) {
         body: [
           h('p', { class: 'eyebrow' }, 'Die echte Frage war'),
           h('div', { class: 'question-card anim-pop' }, h('strong', {}, round.real), h('span', { class: 'secret__meta' }, round.category)),
-          h('p', { class: 'muted' }, 'Wessen Antwort passt nicht? Diskutiert und zeigt dann gleichzeitig auf euren Verdacht.'),
+          h('p', { class: 'muted' }, 'Wessen Antwort passt nicht? Diskutiert und stimmt dann ab.'),
         ],
-        dock: [button('Lügner auflösen', { iconName: 'mask', onClick: () => reveal(round) })],
+        dock: [button('Abstimmen', { iconName: 'users', onClick: () => vote(round) })],
       }),
     );
   }
 
-  function reveal(round) {
+  function vote(round) {
+    let picked = null;
+    const done = button('Auflösen', { iconName: 'mask', disabled: true, onClick: () => reveal(round, picked) });
+    render(
+      view({
+        className: 'view--center',
+        body: [
+          h('p', { class: 'eyebrow' }, 'Abstimmung'),
+          h('h2', { class: 'stage-title' }, 'Wer hatte die andere Frage?'),
+          h('p', { class: 'muted' }, 'Zählt bis drei und zeigt gleichzeitig auf euren Verdacht. Tippt an, wer die meisten Stimmen hat.'),
+          pickPeople({
+            players: round.players,
+            onChange: ([id]) => {
+              picked = id || null;
+              done.disabled = !id;
+            },
+          }),
+        ],
+        dock: [button('Unentschieden', { variant: 'ghost', onClick: () => reveal(round, null) }), done],
+      }),
+    );
+  }
+
+  function reveal(round, picked) {
+    const caught = picked === round.liar.id;
+    const gains = {};
+    if (caught) round.players.filter((p) => p.id !== round.liar.id).forEach((p) => { gains[p.id] = 1; });
+    else gains[round.liar.id] = 2;
+    addPoints(store, gains);
     sfx.win();
     haptic([40, 60, 120]);
     render(
       view({
         className: 'view--center',
         body: [
-          h('p', { class: 'eyebrow' }, 'Der Lügner war'),
+          h('h2', { class: 'stage-title anim-pop' }, caught ? 'Erwischt!' : 'Rausgeredet!'),
+          h('p', { class: 'eyebrow' }, 'Die andere Frage hatte'),
           h('div', { class: 'result-list anim-pop' }, h('span', { class: 'result-name' }, icon('mask', 24), round.liar.name)),
           h('div', { class: 'info-card anim-rise' }, h('span', { class: 'secret__label' }, 'Abweichende Frage'), h('p', {}, h('strong', {}, round.fake))),
+          scoreRows(round.players, store.points, gains),
         ],
         dock: [
           button('Optionen', { variant: 'ghost', iconName: 'settings', onClick: setup }),

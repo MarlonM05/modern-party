@@ -1295,6 +1295,21 @@ ol {
   font-variant-numeric: tabular-nums;
 }
 
+.score-gain {
+  font-style: normal;
+  color: #7cff6b;
+}
+
+.view--center .scoreboard {
+  width: 100%;
+  max-width: 420px;
+}
+
+.panel__row--end {
+  justify-content: flex-end;
+  margin-top: 10px;
+}
+
 .pick-grid {
   display: flex;
   flex-wrap: wrap;
@@ -1940,6 +1955,45 @@ ol {
   line-height: 1.02;
   word-break: break-word;
   hyphens: auto;
+}
+
+.charades__tools {
+  display: flex;
+  gap: 8px;
+}
+
+.charades__streak {
+  min-height: 1.4em;
+  font-size: 18px;
+  font-weight: 800;
+  color: #ffd166;
+}
+
+.charades.is-paused .charades__center,
+.charades.is-paused .charades__hints {
+  opacity: 0.15;
+  pointer-events: none;
+}
+
+.charades__pause {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  border: 0;
+  background: none;
+  color: var(--text);
+  font: inherit;
+  font-size: 26px;
+  font-weight: 850;
+}
+
+.charades__pause[hidden] {
+  display: none;
 }
 
 .charades__hints {
