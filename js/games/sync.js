@@ -9,7 +9,8 @@ const STEP_MS = 800; // Abstand der Countdown-Zahlen
 
 export function mount(root) {
   const store = gameStore('sync', { teams: 2, target: 7, categories: CATEGORIES });
-  store.categories = (store.categories || []).filter((name) => SYNC[name]);
+  // „Zahlen & Farben“ war bis 1.5 eine gemeinsame Kategorie
+  store.categories = (store.categories || []).flatMap((name) => (name === 'Zahlen & Farben' ? ['Zahlen', 'Farben'] : name)).filter((name) => SYNC[name]);
   if (!store.categories.length) store.categories = [...CATEGORIES];
   if (![2, 3].includes(store.teams)) store.teams = 2;
   if (![5, 7, 10].includes(store.target)) store.target = 7;
