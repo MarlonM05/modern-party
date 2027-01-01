@@ -1,4 +1,4 @@
-const VERSION = 'modern-party-v1.6.0';
+const VERSION = 'modern-party-v1.7.0';
 
 const ASSETS = [
   './',
@@ -7,6 +7,7 @@ const ASSETS = [
   './assets/icon-180.png',
   './assets/icon-192.png',
   './assets/icon-512.png',
+  './assets/fonts/bricolage.woff2',
   './css/style.css',
   './css/animations.css',
   './js/config.js',

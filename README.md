@@ -14,11 +14,11 @@ Reines HTML, CSS und Vanilla JS (ES-Module), kein Build-Step. Läuft direkt auf 
 | **Chooser** | Finger-Picker (2–10 Finger), Team-Teiler (2 oder 3 Teams) und Glücksrad mit der Spielerliste für den PC. |
 | **Reaktionsduell** | Handy flach zwischen zwei Spieler. Rot = warten, Grün = tippen. Falschstart verliert die Runde. K.O.-Turnier mit der Spielerliste oder schnelles Duell, Best of 1/3/5, Rekordzeit wird gespeichert. |
 | **Gleichklang** | Eigenes Teamspiel: Karte mit Aufgabe, nach 3-2-1 rufen alle im Team gleichzeitig ein Wort. Stimmt es überein, gibt es einen Punkt. Danach sichern oder weiterraten (bei Abweichung sind offene Punkte weg). 2 oder 3 Teams, Ziel 5/7/10 Punkte, 400 Karten in 5 Kategorien. |
-| **Wer lügt?** | Alle lesen dieselbe Frage – eine Person unwissentlich eine andere. Antworten, echte Frage aufdecken, abstimmen, Punkte sammeln. |
+| **Wer lügt?** | Alle tippen geheim ihre Antwort ein, eine Person hatte eine andere Frage. Danach alle Antworten, die echte Frage, reihum rechtfertigen (15/30/60 s oder ohne Limit), abstimmen und Punkte sammeln. 126 Fragenpaare in 4 Kategorien. |
 | **Wahrheit oder Pflicht** | Faire Spielerauswahl reihum, Stufen Entspannt / Mutig / Chaos, ein Joker pro Zug. |
 | **Taboom** | Zwei Teams, Begriff + 5 verbotene Wörter, 45/60/90 s, Erraten +1 / Skip 0 / Tabu −1, Ziel 10/20/30 Punkte. |
 | **Stirnraten** | Handy quer an die Stirn. Tippen (links/rechts) oder Neigungssensor (unten = richtig, oben = überspringen). Reihum mit Punkten und Siegerehrung oder freies Spiel, mit Pause. |
-| **Karten-Klassiker** | Wer würde eher …?, 10/10 – aber …, Würdest du eher …? (mit Stimmzähler), 100 Fragen, Fake or Fakt (mit Erklärung). |
+| **Karten-Klassiker** | Wer würde eher …?, Ich hab noch nie …, Fake or Fakt (Quizrunden mit Punkten, Serien und Erklärung, 142 Karten in 6 Kategorien), Steile These, Würdest du eher …?, 10/10 – aber …, 200 Fragen in 5 Kategorien (reden oder „Wer kennt wen?“) oder alles gemischt. Abstimmungen mit Ergebnis, Wischen vor und zurück, am Ende eine Auswertung mit Auszeichnungen. |
 
 ### 18+ Modus
 

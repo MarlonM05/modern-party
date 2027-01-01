@@ -76,7 +76,7 @@ export function mount(root) {
           panel(
             'Modus',
             segmented({
-              options: [{ value: 'turns', label: 'Reihum mit Punkten' }, { value: 'free', label: 'Freies Spiel' }],
+              options: [{ value: 'turns', label: 'Mit Punkten' }, { value: 'free', label: 'Freies Spiel' }],
               value: store.mode,
               onChange: (value) => {
                 update({ mode: value });
