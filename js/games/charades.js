@@ -1,5 +1,5 @@
 import {
-  h, icon, state, save, gameStore, onPlayersChange, view, panel, button, segmented, toggle, chips,
+  h, icon, state, save, gameStore, enableNewCategories, onPlayersChange, view, panel, button, segmented, toggle, chips,
   playersPanel, createTimer, formatTime, toast, withAdult,
 } from '../app.js';
 import { drawFrom, shuffle } from '../deck.js';
@@ -44,6 +44,7 @@ export function mount(root) {
   const SOURCE = withAdult(CHARADES, ADULT.charades);
   const CATEGORIES = Object.keys(SOURCE);
   const store = gameStore('charades', { categories: CATEGORIES, seconds: 60, tilt: true, mode: state.players.length > 1 ? 'turns' : 'free', rounds: 1 });
+  enableNewCategories(store, CATEGORIES, ['Sport', 'Berühmte Figuren', 'Orte', 'Natur & Wetter', 'Alltag & Situationen']);
   store.categories = store.categories.filter((name) => SOURCE[name]);
   if (!store.categories.length) store.categories = [...CATEGORIES];
 

@@ -1,4 +1,4 @@
-import { h, icon, state, save, gameStore, view, panel, button, segmented, chips, playersPanel, toast, onPlayersChange } from '../app.js';
+import { h, icon, state, save, gameStore, enableNewCategories, view, panel, button, segmented, chips, playersPanel, toast, onPlayersChange } from '../app.js';
 import { drawFrom } from '../deck.js';
 import { sfx, haptic } from '../sound.js';
 import { TEAMS, makeTeams } from '../players.js';
@@ -9,6 +9,7 @@ const STEP_MS = 800; // Abstand der Countdown-Zahlen
 
 export function mount(root) {
   const store = gameStore('sync', { teams: 2, target: 7, categories: CATEGORIES });
+  enableNewCategories(store, CATEGORIES, ['Entweder oder', 'Woran denkst du bei …']);
   // „Zahlen & Farben“ war bis 1.5 eine gemeinsame Kategorie
   store.categories = (store.categories || []).flatMap((name) => (name === 'Zahlen & Farben' ? ['Zahlen', 'Farben'] : name)).filter((name) => SYNC[name]);
   if (!store.categories.length) store.categories = [...CATEGORIES];

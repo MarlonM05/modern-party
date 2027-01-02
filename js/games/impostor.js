@@ -1,5 +1,5 @@
 import {
-  h, icon, state, save, gameStore, onPlayersChange, view, panel, button, stepper, toggle,
+  h, icon, state, save, gameStore, enableNewCategories, onPlayersChange, view, panel, button, stepper, toggle,
   segmented, chips, playersPanel, holdToReveal, timerRing, createTimer, withAdult,
 } from '../app.js';
 import { CONFIG } from '../config.js';
@@ -15,6 +15,7 @@ export function mount(root) {
   const SOURCE = withAdult(IMPOSTOR, ADULT.impostor);
   const CATEGORIES = Object.keys(SOURCE);
   const store = gameStore('impostor', { impostors: 1, hint: true, minutes: 3, categories: CATEGORIES });
+  enableNewCategories(store, CATEGORIES, ['Natur & Wetter', 'Fahrzeuge & Technik', 'Kleidung & Mode', 'Schule & Büro', 'Alltag & Gefühle']);
   store.categories = store.categories.filter((name) => SOURCE[name]);
   if (!store.categories.length) store.categories = [...CATEGORIES];
 
