@@ -106,6 +106,15 @@ export function gameStore(id, defaults) {
   return state.games[id];
 }
 
+/* Neue Kategorien einmalig einschalten, auch wenn schon eine Auswahl gespeichert ist.
+   added: Kategorien, die nach der ersten gespeicherten Auswahl dazugekommen sind. */
+export function enableNewCategories(store, all, added) {
+  const known = store.known || all.filter((name) => !added.includes(name));
+  store.categories = [...new Set([...(store.categories || []), ...all.filter((name) => !known.includes(name))])];
+  store.known = [...new Set([...known, ...all])];
+  save();
+}
+
 const playerListeners = new Set();
 
 export const isAdult = () => Boolean(state.settings.adult);

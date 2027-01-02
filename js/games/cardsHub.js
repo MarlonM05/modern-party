@@ -11,7 +11,7 @@ const MODES = [
   { id: 'hotTakes', type: 'hotTakes', title: 'Steile These', tagline: 'Stimmt oder Quatsch? Jetzt wird diskutiert.', icon: 'bolt', color: '#FF4FD8', items: CARDS.hotTakes },
   { id: 'wouldYouRather', type: 'wouldYouRather', title: 'Würdest du eher …?', tagline: 'Zwei Optionen, eine Entscheidung.', icon: 'shuffle', color: '#A78BFA', items: CARDS.wouldYouRather },
   { id: 'tenOutOf10', type: 'tenOutOf10', title: '10/10 – aber …', tagline: 'Perfekt bis auf einen Haken. Wie viele Punkte bleiben?', icon: 'crown', color: '#FFC53D', items: CARDS.tenOutOf10 },
-  { id: 'questions', type: 'questions', title: '200 Fragen', tagline: 'Reden oder raten: Wer kennt wen am besten?', icon: 'chat', color: '#34D399', cats: CARDS.questions, items: Object.values(CARDS.questions).flat() },
+  { id: 'questions', type: 'questions', title: '240 Fragen', tagline: 'Reden oder raten: Wer kennt wen am besten?', icon: 'chat', color: '#34D399', cats: CARDS.questions, items: Object.values(CARDS.questions).flat() },
 ];
 
 const ADULT_MODES = [
