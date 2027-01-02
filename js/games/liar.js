@@ -80,7 +80,9 @@ export function mount(root) {
     const players = [...state.players];
     if (players.length < CONFIG.MIN_PLAYERS) return setup();
     const { category, item } = drawFrom('liar', store.categories, SOURCE);
-    handOver({ players, category, ...item, liar: pickRandom(players), answers: {} }, 0);
+    // Mal ist die eine, mal die andere Frage die echte – so hilft es nicht, ein Paar schon zu kennen
+    const [real, fake] = shuffle([item.real, item.fake]);
+    handOver({ players, category, real, fake, liar: pickRandom(players), answers: {} }, 0);
   }
 
   const dots = (round, index) =>
