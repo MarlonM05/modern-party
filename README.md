@@ -18,7 +18,7 @@ Reines HTML, CSS und Vanilla JS (ES-Module), kein Build-Step. Läuft direkt auf 
 | **Wahrheit oder Pflicht** | Faire Spielerauswahl reihum, Stufen Entspannt / Mutig / Chaos, ein Joker pro Zug. |
 | **Taboom** | Zwei Teams, Begriff + 5 verbotene Wörter, 45/60/90 s, Erraten +1 / Skip 0 / Tabu −1, Ziel 10/20/30 Punkte. |
 | **Stirnraten** | Handy quer an die Stirn. Tippen (links/rechts) oder Neigungssensor (unten = richtig, oben = überspringen). Reihum mit Punkten und Siegerehrung oder freies Spiel, mit Pause. |
-| **Karten-Klassiker** | Wer würde eher …?, Ich hab noch nie …, Fake or Fakt (Quizrunden mit Punkten, Serien und Erklärung, 166 Karten in 6 Kategorien, jede in einer wahren und einer falschen Version), Steile These, Würdest du eher …?, 10/10 – aber …, 240 Fragen in 5 Kategorien (reden oder „Wer kennt wen?“) oder alles gemischt. Abstimmungen mit Ergebnis, Wischen vor und zurück, am Ende eine Auswertung mit Auszeichnungen. |
+| **Karten-Klassiker** | Wer würde eher …?, Ich hab noch nie …, Fake or Fakt (Quizrunden mit Punkten, Serien und Erklärung, 336 Karten in 6 Kategorien, jede in einer wahren und einer falschen Version), Steile These, Würdest du eher …?, 10/10 – aber …, 410 Fragen in 5 Kategorien (reden oder „Wer kennt wen?“) oder alles gemischt. Abstimmungen mit Ergebnis, Wischen vor und zurück, am Ende eine Auswertung mit Auszeichnungen. |
 
 ### 18+ Modus
 
