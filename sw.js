@@ -1,4 +1,4 @@
-const VERSION = 'modern-party-v1.7.0';
+const VERSION = 'modern-party-v1.7.1';
 
 const ASSETS = [
   './',
