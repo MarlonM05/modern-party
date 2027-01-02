@@ -2,7 +2,7 @@ import { h, icon, state, save, gameStore, view, panel, button, segmented, chips,
 import { draw, drawFrom } from '../deck.js';
 import { sfx, haptic } from '../sound.js';
 import { scoreRows } from '../scores.js';
-import { CARDS, ADULT } from '../../data/content.js';
+import { CARDS, ADULT, flipFact } from '../../data/content.js';
 
 const MODES = [
   { id: 'wouldRather', type: 'wouldRather', title: 'Wer würde eher …?', tagline: 'Auf drei zeigen alle auf eine Person.', icon: 'users', color: '#22E4FF', items: CARDS.wouldRather },
@@ -198,6 +198,7 @@ export function mount(root) {
       const mode = deckMode.modes ? MODE_BY_ID[draw(`cards:${deckMode.id}`, deckMode.modes.map((m) => m.id))] : deckMode;
       const card = mode.cats ? drawFrom(`cards:${mode.id}`, categoriesOf(mode), mode.cats) : { item: draw(`cards:${mode.id}`, mode.items) };
       const entry = { mode: mode.id, ...card, r: {} };
+      if (mode.type === 'fakeOrFact') entry.item = flipFact(card.item);
       if (mode.type === 'questions') {
         entry.target = newTarget();
         entry.know = Boolean(entry.target) && store.questionStyle === 'know';
@@ -260,7 +261,10 @@ export function mount(root) {
       dock: [prev, button('Ende', { variant: 'ghost', onClick: leave }), ui.action || button(limit && pos - first + 1 >= limit ? 'Zum Ergebnis' : 'Weiter', { iconName: 'play', onClick: forward })],
     });
     if (!mode.adult) el.style.setProperty('--accent', mode.color);
+    // Beim Antippen auf derselben Karte bleibt die Scrollposition stehen
+    const top = direction === 'none' ? root.querySelector('.view__body')?.scrollTop : 0;
     render(el);
+    if (top) el.querySelector('.view__body').scrollTop = top;
   }
 
   const skipButton = () => button('Überspringen', { variant: 'ghost', size: 'sm', onClick: skip });
@@ -575,6 +579,7 @@ export function mount(root) {
           iconName: 'question',
           onClick: () => {
             entry.r.open = true;
+            root.querySelector('.view__body').scrollTop = 0; // Auflösung steht oben
             const tips = Object.values(guess);
             if (tips.length && !tips.includes(item.fact)) sfx.error();
             else sfx.reveal();
