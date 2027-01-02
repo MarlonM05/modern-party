@@ -215,12 +215,12 @@ function wheelSvg(players) {
     .map((player, i) => {
       const mid = i * seg + seg / 2;
       const label = escapeXml(player.name.length > 12 ? `${player.name.slice(0, 11)}…` : player.name);
-      return `<path d="M${c} ${c} L${point(i * seg)} A${r} ${r} 0 0 1 ${point((i + 1) * seg)} Z" fill="${colorFor(i)}" fill-opacity="${i % 2 ? 0.8 : 0.96}" stroke="#0B0F1A" stroke-width="2"/>
+      return `<path d="M${c} ${c} L${point(i * seg)} A${r} ${r} 0 0 1 ${point((i + 1) * seg)} Z" fill="${colorFor(i)}" fill-opacity="${i % 2 ? 0.8 : 0.96}" stroke="#17112B" stroke-width="2"/>
 <text x="${c + r * 0.6}" y="${c}" transform="rotate(${mid - 90} ${c} ${c})" text-anchor="middle" dominant-baseline="central" font-size="${font}" font-weight="800" fill="#061018">${label}</text>`;
     })
     .join('');
   const tpl = document.createElement('template');
-  tpl.innerHTML = `<svg viewBox="0 0 300 300" role="img" aria-label="Glücksrad"><g class="wheel__rotor">${slices}</g><circle cx="${c}" cy="${c}" r="22" fill="#0B0F1A" stroke="rgba(255,255,255,0.35)" stroke-width="3"/></svg>`;
+  tpl.innerHTML = `<svg viewBox="0 0 300 300" role="img" aria-label="Glücksrad"><g class="wheel__rotor">${slices}</g><circle cx="${c}" cy="${c}" r="22" fill="#17112B" stroke="rgba(255,255,255,0.35)" stroke-width="3"/></svg>`;
   return tpl.content.firstElementChild;
 }
 

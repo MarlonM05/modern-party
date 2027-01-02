@@ -10,11 +10,11 @@ export const GAMES = [
   { id: 'chooser', players: '2+', adult: false, title: 'Chooser', tagline: 'Finger drauf – das Schicksal wählt.', accent: '#7CFF6B', icon: 'target', load: () => import('./games/chooser.js') },
   { id: 'reaction', players: '2+', adult: false, title: 'Reaktionsduell', tagline: 'Grün? Tippen! Wer zuerst tippt, gewinnt.', accent: '#F43F5E', icon: 'bolt', load: () => import('./games/reaction.js') },
   { id: 'sync', players: '4+', adult: false, title: 'Gleichklang', tagline: 'Alle rufen dasselbe Wort – oder nicht?', accent: '#2DD4BF', icon: 'rings', load: () => import('./games/sync.js') },
-  { id: 'liar', players: '3+', adult: true, title: 'Wer lügt?', tagline: 'Einer hat eine andere Frage.', accent: '#FFC53D', icon: 'question', load: () => import('./games/liar.js') },
+  { id: 'liar', players: '3+', adult: true, title: 'Wer lügt?', tagline: 'Antworten, rechtfertigen, entlarven.', accent: '#FFC53D', icon: 'question', load: () => import('./games/liar.js') },
   { id: 'truthOrDare', players: '2+', adult: true, title: 'Wahrheit oder Pflicht', tagline: 'Entspannt, mutig oder Chaos.', accent: '#A78BFA', icon: 'flame', load: () => import('./games/truthOrDare.js') },
   { id: 'taboom', players: '4+', adult: true, title: 'Taboom', tagline: 'Erklären ohne verbotene Wörter.', accent: '#FF4FD8', icon: 'chat', load: () => import('./games/taboom.js') },
   { id: 'charades', players: '2+', adult: true, title: 'Stirnraten', tagline: 'Handy an die Stirn, alle helfen.', accent: '#38BDF8', icon: 'spark', load: () => import('./games/charades.js') },
-  { id: 'cards', players: '2+', adult: true, title: 'Karten-Klassiker', tagline: 'Wer würde eher, 10/10, Fake or Fakt …', accent: '#34D399', icon: 'cards', load: () => import('./games/cardsHub.js') },
+  { id: 'cards', players: '2+', adult: true, title: 'Karten-Klassiker', tagline: 'Quiz, Fragen, Wer würde eher und mehr.', accent: '#34D399', icon: 'cards', load: () => import('./games/cardsHub.js') },
 ];
 
 const ICONS = {
@@ -823,6 +823,7 @@ function bindViewport() {
   const sync = () => {
     root.style.setProperty('--vvh', `${vv.height}px`);
     root.style.setProperty('--vvtop', `${vv.offsetTop}px`);
+    root.classList.toggle('has-keyboard', window.innerHeight - vv.height > 120);
   };
   vv.addEventListener('resize', sync);
   vv.addEventListener('scroll', sync);

@@ -137,14 +137,15 @@
 }
 
 @keyframes glow-pulse {
-  0%, 100% { box-shadow: 0 0 30px -10px var(--accent); }
-  50% { box-shadow: 0 0 50px -4px var(--accent); }
+  0%, 100% { transform: scale(1) rotate(0); }
+  50% { transform: scale(1.06) rotate(-3deg); }
 }
 
 @media (prefers-reduced-motion: reduce) {
   .screen-enter,
   .anim-pop,
   .anim-rise,
+  .card-in,
   .anim-shake,
   .boom-title,
   .burst,
